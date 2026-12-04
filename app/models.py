@@ -70,7 +70,7 @@ class EventSeverity(str, enum.Enum):
 
 class RecordingStatus(str, enum.Enum):
     RECORDING = "RECORDING"  # chunks are still arriving
-    READY = "READY"  # committed to blob storage and playable
+    READY = "READY"  # committed to object storage and playable
     FAILED = "FAILED"
 
 
@@ -164,10 +164,10 @@ class MonitoringStatus(Base):
 
 
 class Recording(Base):
-    """One video recording of an interview, stored in Azure Blob Storage.
+    """One video recording of an interview, stored in S3 object storage.
 
     An interview can have several (for example after a reconnect). ``blob_path`` is
-    ``<interviewerId>/<interviewId>/<recordingId>.<ext>`` inside the configured container."""
+    ``<interviewerId>/<interviewId>/<recordingId>.<ext>`` under the video prefix of the bucket."""
 
     __tablename__ = "Recording"
     __table_args__ = (Index("Recording_interviewId_createdAt_idx", "interviewId", "createdAt"),)
@@ -210,7 +210,7 @@ class ScreenAlert(Base):
     message: Mapped[str] = mapped_column(String)
     confidence: Mapped[float] = mapped_column(Float)
     image_content_type: Mapped[str] = mapped_column("imageContentType", String)
-    # The screenshot lives in the Azure image container: its path inside it, and its blob URL.
+    # The screenshot lives under the S3 image prefix: its path inside it, and its object URL.
     image_blob_path: Mapped[str] = mapped_column("imageBlobPath", String)
     image_blob_url: Mapped[str] = mapped_column("imageBlobUrl", String)
     created_at: Mapped[datetime] = mapped_column("createdAt", UTCDateTime, default=utcnow)

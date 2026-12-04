@@ -37,7 +37,7 @@ def screen_alert_dto(row: ScreenAlert) -> ScreenAlertDTO:
         message=row.message,
         confidence=row.confidence,
         image_url=f"/api/screen-alerts/{row.id}/image",
-        blob_url=row.image_blob_url,
+        blob_url=storage.signed_image_url(row.image_blob_path),  # the database keeps the plain URL
         created_at=iso(row.created_at),  # type: ignore[arg-type]
     )
 

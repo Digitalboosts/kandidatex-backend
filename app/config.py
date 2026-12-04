@@ -48,13 +48,21 @@ class Settings(BaseSettings):
     # Extra applications that always raise a HIGH alert, comma-separated (on top of ChatGPT, Claude, Gemini, Copilot).
     screen_agent_high_apps: str = ""
 
-    # Azure Blob Storage for interview recordings. Container names must be lowercase letters,
-    # digits and hyphens (3-63 chars). The SAS token needs read/write/create/list/delete on blobs.
-    azure_storage_endpoint: str | None = None
-    azure_storage_sas_token: str | None = None
-    azure_video_container: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$")] = "interview-videos"
-    # Screenshots of HIGH screen alerts (same storage account, separate container).
-    azure_image_container: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$")] = "interviews-images"
+    # S3-compatible storage (Neon object storage) for interview recordings and screenshots.
+    # The bucket must already exist.
+    aws_endpoint_url_s3: str | None = None
+    aws_access_key_id: str | None = None
+    aws_secret_access_key: str | None = None
+    aws_region: str | None = None
+    s3_bucket: str = "kandidatex-storage"
+    # How long a signed screenshot link stays valid (S3 maximum is 604800 = 7 days).
+    s3_url_expires_seconds: Annotated[int, Field(ge=60, le=604800)] = 3600
+
+    # OLD: Azure Blob Storage (replaced by S3 above).
+    # azure_storage_endpoint: str | None = None
+    # azure_storage_sas_token: str | None = None
+    # azure_video_container: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$")] = "interview-videos"
+    # azure_image_container: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$")] = "interviews-images"
 
     # Razorpay (one-time payment for the plan).
     razorpay_key_id: str | None = None

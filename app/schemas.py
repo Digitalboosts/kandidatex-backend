@@ -341,7 +341,7 @@ class ScreenAlertDTO(CamelModel):
     message: str
     confidence: float
     image_url: str = Field(description="Authenticated API URL that returns the screenshot.")
-    blob_url: str = Field(description="Azure blob URL of the screenshot (the container is private).")
+    blob_url: str = Field(description="Temporary signed URL of the screenshot (the database stores the plain URL).")
     created_at: str
 
 

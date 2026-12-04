@@ -266,7 +266,7 @@ A HIGH alert means *review recommended*, not proof of misuse. The same applicati
 
 **What the backend does on a new HIGH alert**
 
-1. Uploads the screenshot to the private Azure container `interviews-images`.
+1. Uploads the screenshot to the private storage bucket (folder `kandidatex_images/`; videos go in `kandidatex_vedio/`).
 2. Saves a `ScreenAlert` row: the six fields, the interviewer's `userId`, the `interviewId`, and the blob path and blob URL.
 3. Adds a timeline event `screen_app_review` whose `metadata.screenAlertId` points to that row.
 
@@ -298,7 +298,7 @@ Auth for all four: **user** (owner of the interview, or admin).
       "message": "ChatGPT detected on screen. Review recommended.",
       "confidence": 0.96,
       "imageUrl": "/api/screen-alerts/cm3alert001/image",
-      "blobUrl": "https://<account>.blob.core.windows.net/interviews-images/cm3user001/7K2M-9QXT-4HVB/cm3alert001.png",
+      "blobUrl": "https://<storage-host>/kandidatex-storage/kandidatex_images/cm3user001/7K2M-9QXT-4HVB/cm3alert001.png?X-Amz-Algorithm=...&X-Amz-Signature=...",
       "createdAt": "2026-11-16T10:31:12.000Z"
     }
   ],
@@ -316,7 +316,7 @@ Auth for all four: **user** (owner of the interview, or admin).
 
 Oldest first. `summary` is `null` until one exists (section 5).
 
-> **Showing the screenshot:** use `imageUrl`, **not** `blobUrl`. The blob container is private, so `blobUrl` will not open in a browser. `imageUrl` is served by the API and needs the login:
+> **Showing the screenshot:** use `imageUrl`, **not** `blobUrl`. The storage bucket is private, so `blobUrl` will not open in a browser. `imageUrl` is served by the API and needs the login:
 > `<img src="{BASE_URL}{imageUrl}">` works when the session cookie is sent (same site, or CORS with credentials). Otherwise fetch it with the `Authorization` header and use `URL.createObjectURL(await res.blob())`.
 
 ### 4.2 All my alerts
