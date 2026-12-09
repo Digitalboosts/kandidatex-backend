@@ -57,9 +57,9 @@ class ScreenAnalysisAgent:
         client: httpx.AsyncClient | None = None,
     ) -> None:
         settings = get_settings()
-        self._api_key = api_key if api_key is not None else settings.openai_six_luna_api_key
-        self._base_url = (base_url if base_url is not None else settings.openai_six_luna_base_url or "").rstrip("/")
-        self._model = model if model is not None else settings.openai_six_luna_model
+        self._api_key = api_key if api_key is not None else settings.llm_api_key
+        self._base_url = (base_url if base_url is not None else settings.llm_base_url or "").rstrip("/")
+        self._model = model if model is not None else settings.llm_model
         self._timeout = timeout if timeout is not None else settings.screen_agent_timeout_seconds
         self._client = client
         base_rules = AlertRules()

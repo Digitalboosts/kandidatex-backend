@@ -44,6 +44,12 @@ class Settings(BaseSettings):
     openai_six_luna_api_key: str | None = None
     openai_six_luna_base_url: str | None = None
     openai_six_luna_model: str | None = None
+    # AIML API (gpt-6-luna). Used for every LLM call when OPEN_SOURCE_LLM_MODEL=true;
+    # when false the OPENAI_SIX_LUNA_* (Azure OpenAI) settings above are used.
+    open_source_llm_model: bool = False
+    gpt_six_luna_model_name: str | None = None
+    gpt_six_luna_base_url: str | None = None
+    gpt_six_luna_api_key: str | None = None
     screen_agent_timeout_seconds: Annotated[float, Field(gt=0, le=120)] = 30
     # Extra applications that always raise a HIGH alert, comma-separated (on top of ChatGPT, Claude, Gemini, Copilot).
     screen_agent_high_apps: str = ""
@@ -97,6 +103,18 @@ class Settings(BaseSettings):
         if self.cookie_samesite == "none":
             self.cookie_secure = True  # browsers reject SameSite=None without Secure
         return self
+
+    @property
+    def llm_api_key(self) -> str | None:
+        return self.gpt_six_luna_api_key if self.open_source_llm_model else self.openai_six_luna_api_key
+
+    @property
+    def llm_base_url(self) -> str | None:
+        return self.gpt_six_luna_base_url if self.open_source_llm_model else self.openai_six_luna_base_url
+
+    @property
+    def llm_model(self) -> str | None:
+        return self.gpt_six_luna_model_name if self.open_source_llm_model else self.openai_six_luna_model
 
     @property
     def screen_agent_high_app_list(self) -> list[str]:

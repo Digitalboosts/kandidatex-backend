@@ -79,9 +79,9 @@ def build_payload(alerts: list[AlertText]) -> str:
 class SummaryAgent:
     def __init__(self, *, client: httpx.AsyncClient | None = None) -> None:
         settings = get_settings()
-        self._api_key = settings.openai_six_luna_api_key
-        self._base_url = (settings.openai_six_luna_base_url or "").rstrip("/")
-        self._model = settings.openai_six_luna_model
+        self._api_key = settings.llm_api_key
+        self._base_url = (settings.llm_base_url or "").rstrip("/")
+        self._model = settings.llm_model
         self._timeout = settings.screen_agent_timeout_seconds
         self._client = client
 
